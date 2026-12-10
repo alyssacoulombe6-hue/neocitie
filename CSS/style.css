@@ -1,0 +1,504 @@
+:root {
+    /* colors */
+    --content: #43256E;
+}
+
+/* if you have the URL of a font, you can set it below */
+/* feel free to delete this if it's not your vibe */
+
+/* this seems like a lot for just one font and I would have to agree 
+    but I wanted to include an example of how to include a custom font.
+    If you download a font file you can upload it onto your Neocities
+    and then link it! Many fonts have separate files for each style
+    (bold, italic, etc. T_T) which is why there are so many!
+    
+    */
+
+@font-face {
+    font-family: Nunito;
+    src: url('https://sadhost.neocities.org/fonts/Nunito-Regular.ttf');
+}
+
+@font-face {
+    font-family: Nunito;
+    src: url('https://sadhost.neocities.org/fonts/Nunito-Bold.ttf');
+    font-weight: bold;
+}
+
+@font-face {
+    font-family: Nunito;
+    src: url('https://sadhost.neocities.org/fonts/Nunito-Italic.ttf');
+    font-style: italic;
+}
+
+@font-face {
+    font-family: Nunito;
+    src: url('https://sadhost.neocities.org/fonts/Nunito-BoldItalic.ttf');
+    font-style: italic;
+    font-weight: bold;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    margin: 0;
+    background-color: #ffc7db;
+    /* you can delete the line below if you'd prefer to not use an image */
+    background-size: 30px;
+    color: #1c1c1c;
+    background-image: url(../img/spiralgif.gif);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+audio {
+    height: 20px;
+}
+
+/* below this line is CSS for the layout */
+
+/* this is a CSS comment
+    to uncomment a line of CSS, remove the * and the /
+    before and after the text */
+
+
+/* the "container" is what wraps your entire website */
+/* if you want something (like the header) to be Wider than
+    the other elements, you will need to move that div outside
+    of the container */
+.container {
+    max-width: 900px;
+    max-height: auto;
+    /* this is the width of your layout! */
+    /* if you change the above value, scroll to the bottom
+      and change the media query according to the comment! */
+    margin: 0 auto;
+    /* this centers the entire page */
+}
+
+/* the area below is for all links on your page
+    EXCEPT for the navigation */
+#container a {
+    color: #262626;
+    font-weight: bold;
+    /* if you want to remove the underline
+      you can add a line below here that says:
+      text-decoration:none; */
+}
+
+.header {
+    width: 100%;
+    background-color: #000000;
+    background-image: url(../img/butterfly.jpeg);
+    background-size: contain;
+    /* header color here! */
+    height: 125px;
+    padding: 20px;
+    /* this is only for a background image! */
+    /* if you want to put images IN the header, 
+      you can add them directly to the <div id="header"></div> element! */
+
+}
+
+/* navigation section!! */
+#navbar {
+    height: 40px;
+    background-color: #f2fffc;
+    /* navbar color */
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+#navbar ul {
+    display: flex;
+    padding: 0;
+    margin: 0;
+    list-style-type: none;
+    justify-content: space-evenly;
+}
+
+#navbar li {
+    padding-top: 10px;
+}
+
+/* navigation links*/
+#navbar li a {
+    color: #13afed;
+    /* navbar text color */
+    font-weight: 800;
+    text-decoration: none;
+    /* this removes the underline */
+}
+
+/* navigation link when a link is hovered over */
+#navbar li a:hover {
+    color: #94e1ff;
+    text-decoration: underline;
+}
+
+#flex {
+    display: flex;
+}
+
+/* this colors BOTH sidebars
+    if you want to style them separately,
+    create styles for #leftSidebar and #rightSidebar */
+aside {
+    background-color: #D1FFDD;
+    width: 170px;
+    padding: 20px;
+    font-size: smaller;
+    height: -webkit-fill-available;
+    /* this makes the sidebar text slightly smaller */
+}
+
+#radio {
+    width: 40%;
+}
+
+#flower-gif {
+    width: 30%;
+    display: flex;
+    align-self: flex-end;
+}
+
+.album-container {
+    width: 250px;
+    height: 400px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    box-sizing: border-box;
+}
+
+.album-container::-webkit-scrollbar {
+    display: none;
+}
+
+.album-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    gap: 15px;
+    padding: 20px 0;
+
+    box-sizing: border-box;
+}
+
+/* IMAGES */
+
+/* ALBUMS ET POCHETTES */
+
+.album {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-left: 35px;
+
+    width: 100%;
+    height: 75px;
+    flex-shrink: 0;
+
+    box-sizing: border-box;
+    overflow: visible;
+
+    transform: translateX(0);
+    transition: transform 0.4s ease;
+}
+
+/* Le CD placé derrière la pochette */
+.album::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 50%;
+    width: 72px;
+    height: 72px;
+
+    background-image: url(../img/CD.png);
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border-radius: 50%;
+    z-index: 1;
+
+    transform: translate(0, -50%);
+    transition: transform 0.4s ease;
+}
+
+/* Le CD sort de la pochette au survol */
+.album:hover::after {
+    transform: translate(38px, -50%) rotate(12deg);
+}
+
+/* La pochette reste devant le CD */
+.album img {
+    position: relative;
+    z-index: 2;
+}
+
+/* Le CD sort vers la droite */
+.album:hover::after {
+    transform: translate(38px, -50%);
+}
+
+/* La pochette */
+.album img {
+    position: relative;
+    z-index: 2;
+
+    width: 75px;
+    height: 75px;
+
+    object-fit: cover;
+    border-radius: 5px;
+
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+/* Agrandissement de la pochette */
+.album:hover img {
+    transform: scale(1.08);
+}
+
+/* Nom de l'album */
+.album-name {
+    position: absolute;
+    z-index: 3;
+
+    left: 40%;
+    right: auto;
+
+    white-space: nowrap;
+
+    color: black;
+    font-size: 12px;
+    font-weight: bold;
+
+    opacity: 0;
+    transform: translateX(-10px);
+
+    transition: all 0.3s ease;
+}
+
+.album:hover .album-name {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* COURBE ) */
+
+.album-container:hover .album:nth-child(7n + 1) {
+    transform: translateX(0);
+}
+
+.album-container:hover .album:nth-child(7n + 2) {
+    transform: translateX(8px);
+}
+
+.album-container:hover .album:nth-child(7n + 3) {
+    transform: translateX(16px);
+}
+
+.album-container:hover .album:nth-child(7n + 4) {
+    transform: translateX(20px);
+}
+
+.album-container:hover .album:nth-child(7n + 5) {
+    transform: translateX(16px);
+}
+
+.album-container:hover .album:nth-child(7n + 6) {
+    transform: translateX(8px);
+}
+
+.album-container:hover .album:nth-child(7n + 7) {
+    transform: translateX(0);
+}
+
+/* NOM DE L'ALBUM */
+
+.album-name {
+    position: absolute;
+
+    left: calc(40%);
+    right: auto;
+
+    white-space: nowrap;
+
+    color: black;
+    font-size: 12px;
+    font-weight: bold;
+
+    opacity: 0;
+    transform: translateX(-10px);
+
+    transition: all 0.3s ease;
+}
+
+.album:hover .album-name {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* AGRANDISSEMENT */
+
+.album:hover img {
+    transform: scale(1.08);
+}
+
+
+/* this is the color of the main content area,
+    between the sidebars! */
+main {
+    background-color: #ffffff;
+    flex: 1;
+    padding: 20px;
+    order: 2;
+    height: -webkit-fill-available;
+}
+
+/* what's this "order" stuff about??
+    allow me to explain!
+    if you're using both sidebars, the "order" value
+    tells the CSS the order in which to display them.
+    left sidebar is 1, content is 2, and right sidebar is 3! */
+
+*/ #leftSidebar {
+    order: 1;
+}
+
+#rightSidebar {
+    order: 3;
+
+    ul {
+        list-style-type: none;
+        padding: 0;
+
+        li:hover {
+            padding: 5px;
+            padding-right: 10px;
+        }
+
+    }
+}
+
+footer {
+    background-color: #99f0bc;
+    /* background color for footer */
+    width: 100%;
+    height: 40px;
+    padding: 10px;
+    text-align: center;
+    /* this centers the footer text */
+}
+
+h1,
+h2,
+h3 {
+    color: #242424;
+}
+
+h1 {
+    font-size: 25px;
+}
+
+strong {
+    /* this styles bold text */
+    color: #242424;
+}
+
+/* this is just a cool box, it's the darker colored one */
+.box {
+    background-color: #ffffff;
+    border: 1px solid #000000;
+    padding: 10px;
+}
+
+/* CSS for extras */
+
+#topBar {
+    width: 100%;
+    height: 35px;
+    padding: 10px;
+    font-size: smaller;
+    background-color: #99f0bc;
+    display: flex;
+    justify-content: space-between;
+}
+
+.titre-musique {
+    font-family: sans-serif;
+    font-size: 14px;
+}
+
+body {
+    padding-top: 60px;
+}
+
+.logo {
+    width: 9%;
+}
+
+.justify-content-bewteen {
+    display: flex;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.align-content-between {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+}
+/* Évite que la barre ne cache le haut de votre site */
+
+/* BELOW THIS POINT IS MEDIA QUERY */
+
+/* so you wanna change the width of your page? 
+    by default, the container width is 900px.
+    in order to keep things responsive, take your new height,
+    and then subtrack it by 100. use this new number as the 
+    "max-width" value below
+    */
+
+@media only screen and (max-width: 800px) {
+    #flex {
+        flex-wrap: wrap;
+    }
+
+    aside {
+        width: 100%;
+        height: -webkit-fill-available;
+    }
+
+    /* the order of the items is adjusted here for responsiveness!
+      since the sidebars would be too small on a mobile device.
+      feel free to play around with the order!
+      */
+    main {
+        order: 1;
+    }
+
+    #leftSidebar {
+        order: 2;
+    }
+
+    #rightSidebar {
+        order: 3;
+    }
+
+    #navbar ul {
+        flex-wrap: wrap;
+    }
+}
