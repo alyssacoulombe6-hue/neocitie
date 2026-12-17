@@ -1,1 +1,1 @@
-https://github.com/alyssacoulombe6-hue/neocitie/tree/main
+https://github.com/alyssacoulombe6-hue/neocitie
